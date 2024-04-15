@@ -171,7 +171,7 @@ claims.validate(CustomValidation).unwrap();
 
 ## Algorithms
 
-Sign and verify use crate [ring](https://crates.io/crates/ring).
+Sign and verify using crate [aws-lc-rs](https://crates.io/crates/aws-lc-rs).
 
 - [x] HS256 - HMAC using SHA-256
 - [x] HS384 - HMAC using SHA-384
@@ -181,7 +181,7 @@ Sign and verify use crate [ring](https://crates.io/crates/ring).
 - [x] RS512 - RSASSA-PKCS1-v1_5 using SHA-512
 - [x] ES256 - ECDSA using P-256 and SHA-256
 - [x] ES384 - ECDSA using P-384 and SHA-384
-- [ ] ES512 - ECDSA using P-521 and SHA-512
+- [x] ES512 - ECDSA using P-521 and SHA-512
 - [x] PS256 - RSASSA-PSS using SHA-256 and MGF1 with SHA-256
 - [x] PS384 - RSASSA-PSS using SHA-384 and MGF1 with SHA-384
 - [x] PS512 - RSASSA-PSS using SHA-512 and MGF1 with SHA-512
@@ -192,7 +192,7 @@ Sign and verify use crate [ring](https://crates.io/crates/ring).
 |-----------------------------------|----------------------------------|
 | `Token::sign`                     | `jws::encode`                    |
 | `Token::decode`                   | `jws::decode` with NoVerify      |
-| `Token::verify_with_key`          | `jws::decode` with WerifyWith    |
+| `Token::verify_with_key`          | `jws::decode` with VerifyWith    |
 | `Token::verify_with_key_resolver` | `jws::decode` with custom verify |
 | `Token::validate_claims`          | `Validate::validate`             |
 

@@ -42,16 +42,16 @@ impl From<serde_json::Error> for Error {
     }
 }
 
-impl From<ring::error::KeyRejected> for Error {
+impl From<aws_lc_rs::error::KeyRejected> for Error {
     #[inline]
-    fn from(err: ring::error::KeyRejected) -> Self {
+    fn from(err: aws_lc_rs::error::KeyRejected) -> Self {
         Error::InvalidKey(err.description_())
     }
 }
 
-impl From<ring::error::Unspecified> for Error {
+impl From<aws_lc_rs::error::Unspecified> for Error {
     #[inline]
-    fn from(_: ring::error::Unspecified) -> Self {
+    fn from(_: aws_lc_rs::error::Unspecified) -> Self {
         Error::Crypto
     }
 }

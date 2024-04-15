@@ -3,13 +3,13 @@
 use std::collections::HashMap;
 use std::time::{Duration, SystemTime};
 
-use ring::signature::{Ed25519KeyPair, RsaKeyPair};
+use aws_lc_rs::signature::{Ed25519KeyPair, RsaKeyPair};
 use serde_derive::{Deserialize, Serialize};
 
 use jwts::{Claims, Error, jws};
 use jwts::jws::{Algorithm, Header, VerifyWith};
 use jwts::jws::{NoVerify, Token};
-use jwts::jws::alg::{Ed25519, ES256, ES384, HS256, HS384, HS512, PS256, PS384, PS512, RS256, RS384, RS512};
+use jwts::jws::alg::{Ed25519, ES256, ES384, ES512, HS256, HS384, HS512, PS256, PS384, PS512, RS256, RS384, RS512};
 use jwts::validate::{ExpectAud, ExpectIss, ExpectJti, ExpectSub, ExpiredTime, IssuedAtTime, NotBeforeTime, Validate};
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -79,6 +79,9 @@ fn test_encode_ecdsa() {
 
     let key384 = include_bytes!("ecdsa-pri384.pk8");
     println!("{}", jws::encode::<ES384>(Header::default(), &claims, key384).unwrap());
+
+    let key521 = include_bytes!("ecdsa-pri521.pk8");
+    println!("{}", jws::encode::<ES512>(Header::default(), &claims, key521).unwrap());
 }
 
 #[test]

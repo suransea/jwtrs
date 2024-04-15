@@ -1,9 +1,9 @@
 //! Algorithm
 
-use ring::hmac;
-use ring::rand::SystemRandom;
-use ring::signature;
-use ring::signature::{EcdsaKeyPair, EcdsaSigningAlgorithm, Ed25519KeyPair, RsaEncoding, RsaKeyPair, UnparsedPublicKey, VerificationAlgorithm};
+use aws_lc_rs::hmac;
+use aws_lc_rs::rand::SystemRandom;
+use aws_lc_rs::signature;
+use aws_lc_rs::signature::{EcdsaKeyPair, EcdsaSigningAlgorithm, Ed25519KeyPair, RsaEncoding, RsaKeyPair, UnparsedPublicKey, VerificationAlgorithm};
 
 use crate::error::Error;
 
@@ -44,6 +44,9 @@ pub struct ES256;
 
 /// ECDSA using P-384 and SHA-384
 pub struct ES384;
+
+/// ECDSA using P-521 and SHA-512
+pub struct ES512;
 
 /// RSASSA-PSS using SHA-256 and MGF1 with SHA-256
 pub struct PS256;
@@ -190,6 +193,23 @@ impl Algorithm for ES384 {
 
     fn verify(data: impl AsRef<[u8]>, sig: impl AsRef<[u8]>, key: &Self::VerifyKey) -> Result<(), Error> {
         verify_asymmetric(data, sig, key, &signature::ECDSA_P384_SHA384_FIXED)
+    }
+}
+
+impl Algorithm for ES512 {
+    type SignKey = [u8];
+    type VerifyKey = [u8];
+
+    fn name() -> &'static str {
+        "ES512"
+    }
+
+    fn sign(data: impl AsRef<[u8]>, key: &Self::SignKey) -> Result<Vec<u8>, Error> {
+        sign_ecdsa(data, key, &signature::ECDSA_P521_SHA512_FIXED_SIGNING)
+    }
+
+    fn verify(data: impl AsRef<[u8]>, sig: impl AsRef<[u8]>, key: &Self::VerifyKey) -> Result<(), Error> {
+        verify_asymmetric(data, sig, key, &signature::ECDSA_P521_SHA512_FIXED)
     }
 }
 

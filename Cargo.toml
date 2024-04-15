@@ -13,8 +13,8 @@ readme = "README.md"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-base64 = "0.21.2"
+base64 = "0.22.0"
 serde = "1.0.171"
 serde_derive = "1.0.171"
 serde_json = "1.0.102"
-ring = "0.16.20"
+aws-lc-rs = { version = "1.6.4", features = ["aws-lc-sys"], default-features = false }
