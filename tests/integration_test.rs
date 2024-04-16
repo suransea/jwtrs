@@ -168,6 +168,23 @@ fn test_verify_rsa() {
 }
 
 #[test]
+fn test_verify_ecdsa() {
+    fn test_verify<A>(pri: &[u8], r#pub: &[u8]) where A: Algorithm<SignKey=[u8], VerifyKey=[u8]> {
+        let claims = Claims {
+            iss: Some("sea".to_owned()),
+            ..Default::default()
+        };
+        let token = jws::encode::<A>(Header::default(), &claims, pri).unwrap();
+
+        let result = jws::decode::<Claims>(&token, VerifyWith::<A>(r#pub));
+        assert!(result.is_ok());
+    }
+    test_verify::<ES256>(include_bytes!("ecdsa-pri.pk8"), &include_bytes!("ecdsa-pub.der")[26..]);
+    test_verify::<ES384>(include_bytes!("ecdsa-pri384.pk8"), &include_bytes!("ecdsa-pub384.der")[23..]);
+    test_verify::<ES512>(include_bytes!("ecdsa-pri521.pk8"), &include_bytes!("ecdsa-pub521.der")[25..]);
+}
+
+#[test]
 fn test_verify_eddsa() {
     let claims = Claims {
         iss: Some("sea".to_owned()),
