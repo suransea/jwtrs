@@ -28,9 +28,9 @@ impl Display for Error {
 
 impl std::error::Error for Error {}
 
-impl From<base64::DecodeError> for Error {
+impl From<base64ct::Error> for Error {
     #[inline]
-    fn from(_: base64::DecodeError) -> Self {
+    fn from(_: base64ct::Error) -> Self {
         Error::Malformed
     }
 }
