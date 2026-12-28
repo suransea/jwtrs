@@ -6,11 +6,11 @@ use std::time::{Duration, SystemTime};
 use aws_lc_rs::signature::{Ed25519KeyPair, RsaKeyPair};
 use serde_derive::{Deserialize, Serialize};
 
-use jwt_rs::{Claims, Error, jws};
-use jwt_rs::jws::{Algorithm, Header, VerifyWith};
-use jwt_rs::jws::{NoVerify, Token};
-use jwt_rs::jws::alg::{Ed25519, ES256, ES384, ES512, HS256, HS384, HS512, PS256, PS384, PS512, RS256, RS384, RS512};
-use jwt_rs::validate::{ExpectAud, ExpectIss, ExpectJti, ExpectSub, ExpiredTime, IssuedAtTime, NotBeforeTime, Validate};
+use jwtrs::{Claims, Error, jws};
+use jwtrs::jws::{Algorithm, Header, VerifyWith};
+use jwtrs::jws::{NoVerify, Token};
+use jwtrs::jws::alg::{Ed25519, ES256, ES384, ES512, HS256, HS384, HS512, PS256, PS384, PS512, RS256, RS384, RS512};
+use jwtrs::validate::{ExpectAud, ExpectIss, ExpectJti, ExpectSub, ExpiredTime, IssuedAtTime, NotBeforeTime, Validate};
 
 #[derive(Debug, Serialize, Deserialize)]
 struct CustomClaims {
