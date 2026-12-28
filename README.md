@@ -186,17 +186,6 @@ Sign and verify using crate [aws-lc-rs](https://crates.io/crates/aws-lc-rs).
 - [x] PS384 - RSASSA-PSS using SHA-384 and MGF1 with SHA-384
 - [x] PS512 - RSASSA-PSS using SHA-512 and MGF1 with SHA-512
 
-## Migrate from 0.2
-
-| <= 0.2                            | >= 0.4                           |
-|-----------------------------------|----------------------------------|
-| `Token::sign`                     | `jws::encode`                    |
-| `Token::decode`                   | `jws::decode` with NoVerify      |
-| `Token::verify_with_key`          | `jws::decode` with VerifyWith    |
-| `Token::verify_with_key_resolver` | `jws::decode` with custom verify |
-| `Token::validate_claims`          | `Validate::validate`             |
-
-
 ## More
 
 [RFC 7519](https://tools.ietf.org/html/rfc7519) JSON Web Token (JWT)
