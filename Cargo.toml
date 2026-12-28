@@ -1,6 +1,6 @@
 [package]
 name = "jwtrs"
-version = "0.5.1"
+version = "0.5.2"
 authors = ["sea <simpleslight@icloud.com>"]
 license = "Apache-2.0"
 edition = "2021"
