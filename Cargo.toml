@@ -1,12 +1,12 @@
 [package]
-name = "jwts"
+name = "jwt-rs"
 version = "0.5.1"
 authors = ["sea <simpleslight@icloud.com>"]
 license = "Apache-2.0"
 edition = "2021"
 description = "A rust implementation of JSON Web Tokens."
-homepage = "https://github.com/suransea/jwt-rust"
-repository = "https://github.com/suransea/jwt-rust"
+homepage = "https://github.com/suransea/jwt-rs"
+repository = "https://github.com/suransea/jwt-rs"
 keywords = ["jwt", "jsonwebtoken"]
 readme = "README.md"
 

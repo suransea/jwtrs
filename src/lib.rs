@@ -5,9 +5,9 @@
 //! ## Encode
 //!
 //! ```rust
-//! use jwts::{Claims, jws};
-//! use jwts::jws::Header;
-//! use jwts::jws::alg::HS256;
+//! use jwt_rs::{Claims, jws};
+//! use jwt_rs::jws::Header;
+//! use jwt_rs::jws::alg::HS256;
 //!
 //! let claims = Claims {
 //!     iss: Some("sea".to_owned()),
@@ -19,9 +19,9 @@
 //! ## Decode
 //!
 //! ```rust
-//! use jwts::{Claims, jws};
-//! use jwts::jws::{Header, NoVerify, Token, VerifyWith};
-//! use jwts::jws::alg::HS256;
+//! use jwt_rs::{Claims, jws};
+//! use jwt_rs::jws::{Header, NoVerify, Token, VerifyWith};
+//! use jwt_rs::jws::alg::HS256;
 //!
 //! let claims = Claims::default();
 //! let token = jws::encode::<HS256>(Header::default(), &claims, b"secret").unwrap();
@@ -35,8 +35,8 @@
 //! ```rust
 //! use std::collections::HashMap;
 //! use std::time::{Duration, SystemTime};
-//! use jwts::Claims;
-//! use jwts::validate::{ExpectAud, ExpectIss, ExpectJti, ExpectSub, ExpiredTime, IssuedAtTime, NotBeforeTime, Validate};
+//! use jwt_rs::Claims;
+//! use jwt_rs::validate::{ExpectAud, ExpectIss, ExpectJti, ExpectSub, ExpiredTime, IssuedAtTime, NotBeforeTime, Validate};
 //!
 //! let claims = Claims {
 //!     iss: Some("sea".to_owned()),
@@ -68,9 +68,9 @@
 //! ```rust
 //! use std::collections::HashMap;
 //! use serde_derive::{Deserialize, Serialize};
-//! use jwts::jws;
-//! use jwts::jws::{Header, Token, VerifyWith};
-//! use jwts::jws::alg::HS256;
+//! use jwt_rs::jws;
+//! use jwt_rs::jws::{Header, Token, VerifyWith};
+//! use jwt_rs::jws::alg::HS256;
 //!
 //! #[derive(Debug, Serialize, Deserialize)]
 //! struct CustomClaims {
@@ -91,8 +91,8 @@
 //! ## Custom Algorithm
 //!
 //! ```rust
-//! use jwts::{Claims, Error, jws};
-//! use jwts::jws::{Algorithm, Header, Token, VerifyWith};
+//! use jwt_rs::{Claims, Error, jws};
+//! use jwt_rs::jws::{Algorithm, Header, Token, VerifyWith};
 //!
 //! pub struct None;
 //!
@@ -121,9 +121,9 @@
 //! ## Custom Verification
 //!
 //! ```rust
-//! use jwts::{Claims, Error, jws};
-//! use jwts::jws::{Algorithm, Header, Token, Verify};
-//! use jwts::jws::alg::HS256;
+//! use jwt_rs::{Claims, Error, jws};
+//! use jwt_rs::jws::{Algorithm, Header, Token, Verify};
+//! use jwt_rs::jws::alg::HS256;
 //!
 //! pub struct CustomVerify;
 //!
@@ -140,8 +140,8 @@
 //! ## Custom Claims Validation
 //!
 //! ```rust
-//! use jwts::Claims;
-//! use jwts::validate::{Validate, Validation};
+//! use jwt_rs::Claims;
+//! use jwt_rs::validate::{Validate, Validation};
 //!
 //! pub struct CustomValidation;
 //!

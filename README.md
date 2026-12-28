@@ -1,9 +1,9 @@
-# jwt-rust
+# jwt-rs
 
-[![jwts](https://img.shields.io/crates/v/jwts?style=flat-square)](https://crates.io/crates/jwts)
-[![jwts](https://img.shields.io/github/languages/top/suransea/jwt-rust?style=flat-square)](https://github.com/suransea/jwt-rust)
-[![jwts](https://img.shields.io/crates/d/jwts?style=flat-square)](https://crates.io/crates/jwts)
-[![jwts](https://img.shields.io/crates/l/jwts?style=flat-square)](http://www.apache.org/licenses/LICENSE-2.0)
+[![jwt-rs](https://img.shields.io/crates/v/jwt-rs?style=flat-square)](https://crates.io/crates/jwt-rs)
+[![jwt-rs](https://img.shields.io/github/languages/top/suransea/jwt-rs?style=flat-square)](https://github.com/suransea/jwt-rs)
+[![jwt-rs](https://img.shields.io/crates/d/jwt-rs?style=flat-square)](https://crates.io/crates/jwt-rs)
+[![jwt-rs](https://img.shields.io/crates/l/jwt-rs?style=flat-square)](http://www.apache.org/licenses/LICENSE-2.0)
 
 [![jwt](http://jwt.io/img/logo-asset.svg)](http://jwt.io)
 
@@ -14,9 +14,9 @@ A rust implementation of JSON Web Tokens.
 ### Encode
 
 ```rust
-use jwts::{Claims, jws};
-use jwts::jws::Header;
-use jwts::jws::alg::HS256;
+use jwt_rs::{Claims, jws};
+use jwt_rs::jws::Header;
+use jwt_rs::jws::alg::HS256;
 
 let claims = Claims {
     iss: Some("sea".to_owned()),
@@ -28,9 +28,9 @@ jws::encode::<HS256>(Header::default(), &claims, b"secret").unwrap();
 ### Decode
 
 ```rust
-use jwts::{Claims, jws};
-use jwts::jws::{Header, NoVerify, Token, VerifyWith};
-use jwts::jws::alg::HS256;
+use jwt_rs::{Claims, jws};
+use jwt_rs::jws::{Header, NoVerify, Token, VerifyWith};
+use jwt_rs::jws::alg::HS256;
 
 let claims = Claims::default();
 let token = jws::encode::<HS256>(Header::default(), &claims, b"secret").unwrap();
@@ -44,8 +44,8 @@ let Token {..} = jws::decode::<Claims>(&token, VerifyWith::<HS256>(b"secret")).u
 ```rust
 use std::collections::HashMap;
 use std::time::{Duration, SystemTime};
-use jwts::Claims;
-use jwts::validate::{ExpectAud, ExpectIss, ExpectJti, ExpectSub, ExpiredTime, IssuedAtTime, NotBeforeTime, Validate};
+use jwt_rs::Claims;
+use jwt_rs::validate::{ExpectAud, ExpectIss, ExpectJti, ExpectSub, ExpiredTime, IssuedAtTime, NotBeforeTime, Validate};
 
 let claims = Claims {
     iss: Some("sea".to_owned()),
@@ -77,9 +77,9 @@ claims.validate(ExpectIss("sea")).unwrap();
 ```rust
 use std::collections::HashMap;
 use serde_derive::{Deserialize, Serialize};
-use jwts::jws;
-use jwts::jws::{Header, Token, VerifyWith};
-use jwts::jws::alg::HS256;
+use jwt_rs::jws;
+use jwt_rs::jws::{Header, Token, VerifyWith};
+use jwt_rs::jws::alg::HS256;
 
 #[derive(Debug, Serialize, Deserialize)]
 struct CustomClaims {
@@ -100,8 +100,8 @@ let Token {..} = jws::decode::<HashMap<String, String>>(&token, VerifyWith::<HS2
 ### Custom Algorithm
 
 ```rust
-use jwts::{Claims, Error, jws};
-use jwts::jws::{Algorithm, Header, Token, VerifyWith};
+use jwt_rs::{Claims, Error, jws};
+use jwt_rs::jws::{Algorithm, Header, Token, VerifyWith};
 
 pub struct None;
 
@@ -130,9 +130,9 @@ let Token {..} = jws::decode::<Claims>(&token, VerifyWith::<None>(&())).unwrap()
 ### Custom Verification
 
 ```rust
-use jwts::{Claims, Error, jws};
-use jwts::jws::{Algorithm, Header, Token, Verify};
-use jwts::jws::alg::HS256;
+use jwt_rs::{Claims, Error, jws};
+use jwt_rs::jws::{Algorithm, Header, Token, Verify};
+use jwt_rs::jws::alg::HS256;
 
 pub struct CustomVerify;
 
@@ -149,8 +149,8 @@ let Token {..} = jws::decode::<Claims>(&token, CustomVerify).unwrap();
 ### Custom Claims Validation
 
 ```rust
-use jwts::Claims;
-use jwts::validate::{Validate, Validation};
+use jwt_rs::Claims;
+use jwt_rs::validate::{Validate, Validation};
 
 pub struct CustomValidation;
 
